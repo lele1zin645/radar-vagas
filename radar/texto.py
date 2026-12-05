@@ -8,7 +8,7 @@ PADROES_DE_NIVEL = [
     ("estágio", r"\bestagi|\bintern(ship)?\b"),
     ("trainee", r"\btrainee\b"),
     ("júnior", r"\bjunior\b|\bjr\b"),
-    ("pleno", r"\bpleno\b|\bmid[- ]?level\b"),
+    ("pleno", r"\bpleno\b|\bpl\b|\bmid[- ]?level\b"),
     ("sênior", r"\bsenior\b|\bsr\b|\bespecialista\b|\blead\b|\bhead\b|\bcto\b|\bprincipal\b"),
 ]
 
