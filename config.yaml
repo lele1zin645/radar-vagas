@@ -2,19 +2,22 @@
 
 busca:
   # Cada termo vira uma busca na Gupy; os resultados são unidos sem repetição.
+  # A busca da Gupy é por frase: termos curtos trazem mais resultados, e os filtros fazem a triagem.
   termos_gupy:
-    - estágio inteligência artificial
-    - estágio dados
-    - estágio python
-    - estágio machine learning
-    - júnior inteligência artificial
-    - júnior dados
-    - ciência de dados
+    - inteligência artificial
+    - machine learning
+    - dados
+    - data
+    - python
+    - analista de dados
+    - estágio ti
+    - desenvolvedor júnior
   # Repositórios onde a comunidade publica vagas como issues.
   repositorios_github:
     - backend-br/vagas
     - frontendbr/vagas
-  publicadas_nos_ultimos_dias: 7
+    - datascience-br/vagas
+  publicadas_nos_ultimos_dias: 14
 
 perfil:
   niveis_aceitos: [estágio, trainee, júnior, não informado]

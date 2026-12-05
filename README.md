@@ -35,9 +35,9 @@ flowchart LR
 **Gatilho → Processamento → Saída**
 
 1. **Gatilho:** o workflow `.github/workflows/radar.yml` roda às 08:07, 13:07 e 19:07 (horário de Brasília) ou manualmente pelo botão *Run workflow*.
-2. **Coleta:** cada fonte é consultada de forma isolada. Se uma cair, a outra continua e eu recebo um aviso.
+2. **Coleta:** cada fonte é consultada de forma isolada. Na Gupy, vagas com inscrições encerradas já são descartadas aqui. Se uma cair, a outra continua e eu recebo um aviso.
 3. **Transformação:** os dois formatos de JSON (Gupy e GitHub) são convertidos para um único modelo `Vaga` (título, empresa, local, modelo de trabalho, nível, link, data).
-4. **Filtros, em ordem:** já enviada antes → publicada há mais de 7 dias → termo excluído no título (sênior, head...) → nível fora do perfil → presencial fora da região → pontuação abaixo do mínimo.
+4. **Filtros, em ordem:** já enviada antes → publicada há mais de 14 dias → termo excluído no título (sênior, head...) → nível fora do perfil → presencial fora da região → pontuação abaixo do mínimo.
 5. **Pontuação:** cada termo de interesse no título ou nas etiquetas soma pontos (ex.: *machine learning* = 5, *dados* = 3). A lista é ordenada por pontos e, no empate, pela data.
 6. **Saída:** mensagens formatadas em HTML no Telegram, em blocos que respeitam o limite de 4096 caracteres. Depois do envio, os IDs das vagas são gravados em `dados/vagas_enviadas.json` e o workflow faz commit desse arquivo.
 
@@ -126,6 +126,14 @@ python -m pytest -v                # roda os testes
 1. Faça um fork ou suba o projeto para um repositório seu.
 2. Em **Settings → Secrets and variables → Actions → New repository secret**, crie `TELEGRAM_BOT_TOKEN` e `TELEGRAM_CHAT_ID`.
 3. Em **Actions → Radar de Vagas → Run workflow**, faça a primeira execução. A partir daí ele roda sozinho três vezes por dia.
+
+O botão *Run workflow* tem três modos:
+
+| Modo | O que faz |
+|---|---|
+| `normal` | Envia só as vagas novas e grava o histórico (é o modo das execuções agendadas) |
+| `demonstracao` | Reenvia as 5 melhores vagas, ignorando o histórico, sem gravar nada (usado na apresentação ao vivo) |
+| `simulacao` | Não envia nada: mostra no log do Actions as mensagens que seriam enviadas |
 
 ### 4.4 Ajustar ao seu perfil
 
