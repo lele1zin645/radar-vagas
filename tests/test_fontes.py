@@ -6,10 +6,11 @@ from radar.rede import ErroDeFonte
 from tests.conftest import RespostaFalsa, SessaoFalsa
 
 
-def test_gupy_converte_e_remove_repetidas(carregar_fixture):
+def test_gupy_converte_remove_repetidas_e_encerradas(carregar_fixture):
     sessao = SessaoFalsa({"gupy.io": RespostaFalsa(200, carregar_fixture("gupy.json"))})
     vagas = gupy.buscar(sessao, ["estágio dados", "estágio ia"])
     assert len(vagas) == 5
+    assert "gupy:1004" not in {v.id for v in vagas}
     eldorado = vagas[0]
     assert eldorado.id == "gupy:12859750"
     assert eldorado.modelo == "remoto" and eldorado.local == "Remoto"

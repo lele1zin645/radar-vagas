@@ -12,7 +12,7 @@ AGORA = datetime(2026, 12, 5, 12, tzinfo=timezone.utc)
 
 
 def _vagas(carregar_fixture):
-    return ([gupy.converter(i) for i in carregar_fixture("gupy.json")["data"]]
+    return ([gupy.converter(i) for i in carregar_fixture("gupy.json")["data"] if gupy.inscricoes_abertas(i, AGORA)]
             + [github.converter(i, "backend-br/vagas") for i in carregar_fixture("github.json") if "pull_request" not in i])
 
 
