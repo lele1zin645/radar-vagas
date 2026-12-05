@@ -1,0 +1,47 @@
+# Configuração do Radar de Vagas. Nenhum segredo aqui: tokens ficam no .env ou nos Secrets do GitHub.
+
+busca:
+  # Cada termo vira uma busca na Gupy; os resultados são unidos sem repetição.
+  termos_gupy:
+    - estágio inteligência artificial
+    - estágio dados
+    - estágio python
+    - estágio machine learning
+    - júnior inteligência artificial
+    - júnior dados
+    - ciência de dados
+  # Repositórios onde a comunidade publica vagas como issues.
+  repositorios_github:
+    - backend-br/vagas
+    - frontendbr/vagas
+  publicadas_nos_ultimos_dias: 7
+
+perfil:
+  niveis_aceitos: [estágio, trainee, júnior, não informado]
+  # Vagas com qualquer um destes termos no título são descartadas.
+  termos_excluidos: [sênior, senior, especialista, head, cto, tech lead, coordenador, gerente]
+  # Presencial e híbrido só valem nestes locais; vaga remota vale de qualquer lugar.
+  locais_presenciais_aceitos: [Pelotas, Rio Grande do Sul, RS]
+  # Pontos somados quando o termo aparece no título ou nas etiquetas da vaga.
+  termos_de_interesse:
+    inteligência artificial: 5
+    machine learning: 5
+    llm: 5
+    ia: 4
+    ai: 4
+    ciência de dados: 4
+    data science: 4
+    dados: 3
+    data: 3
+    python: 3
+    automação: 2
+    analytics: 2
+    desenvolvimento: 1
+    desenvolvedor: 1
+  pontuacao_minima: 3
+
+envio:
+  max_vagas_por_execucao: 20
+  vagas_por_mensagem: 8
+  vagas_no_modo_demonstracao: 5
+  dias_para_lembrar_vagas_vistas: 60
