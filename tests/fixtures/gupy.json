@@ -1,0 +1,10 @@
+{
+  "data": [
+    {"id": 12859750, "name": "Estágio em Análise de Dados e IA", "careerPageName": "Instituto de Pesquisas ELDORADO", "city": "Campinas", "state": "São Paulo", "type": "vacancy_type_effective", "workplaceType": "remote", "jobUrl": "https://institutoeldorado.gupy.io/job/abc", "publishedDate": "2026-12-03T11:38:02.839Z"},
+    {"id": 12855294, "name": "Pessoa Estagiária de Dados", "careerPageName": "AlmapBBDO", "city": "São Paulo", "state": "São Paulo", "type": "vacancy_type_internship", "workplaceType": "hybrid", "jobUrl": "https://almapbbdo.gupy.io/job/def", "publishedDate": "2026-12-02T05:47:49.823Z"},
+    {"id": 1001, "name": "Estágio em Ciência de Dados", "careerPageName": "Empresa Gaúcha", "city": "Porto Alegre", "state": "Rio Grande do Sul", "type": "vacancy_type_internship", "workplaceType": "on-site", "jobUrl": "https://gaucha.gupy.io/job/ghi", "publishedDate": "2026-12-04T10:00:00.000Z"},
+    {"id": 1002, "name": "Cientista de Dados Sênior", "careerPageName": "Banco X", "city": "", "state": "", "type": "vacancy_type_effective", "workplaceType": "remote", "jobUrl": "https://bancox.gupy.io/job/jkl", "publishedDate": "2026-12-04T10:00:00.000Z"},
+    {"id": 1003, "name": "Estágio em Farmácia", "careerPageName": "Drogaria Y", "city": "", "state": "", "type": "vacancy_type_internship", "workplaceType": "remote", "jobUrl": "https://drogariay.gupy.io/job/mno", "publishedDate": "2026-12-04T10:00:00.000Z"}
+  ],
+  "pagination": {"limit": 50, "offset": 0, "total": 5}
+}
