@@ -45,3 +45,4 @@ def test_classifica_nivel_sem_acento():
     assert classificar_nivel("Desenvolvedor JUNIOR") == "júnior"
     assert classificar_nivel("Estagiária de dados") == "estágio"
     assert classificar_nivel("Analista") == "não informado"
+    assert classificar_nivel("Engenheiro(a) de Dados Pl. - Brasil") == "pleno"
