@@ -1,6 +1,6 @@
 """Fonte Gupy: API pública do portal de vagas (portal.gupy.io), sem autenticação."""
 
-from datetime import datetime
+from datetime import datetime, timezone
 
 from radar.modelos import Vaga
 from radar.rede import obter_json
@@ -35,12 +35,19 @@ def converter(item: dict) -> Vaga:
     )
 
 
-def buscar(sessao, termos: list[str], limite_por_termo: int = 50) -> list[Vaga]:
-    """Faz uma busca por termo e junta os resultados sem repetir vagas."""
+def inscricoes_abertas(item: dict, agora: datetime) -> bool:
+    prazo = item.get("applicationDeadline")
+    return not prazo or datetime.fromisoformat(prazo.replace("Z", "+00:00")) >= agora
+
+
+def buscar(sessao, termos: list[str], limite_por_termo: int = 100) -> list[Vaga]:
+    """Faz uma busca por termo e junta os resultados sem repetir vagas, ignorando as já encerradas."""
+    agora = datetime.now(timezone.utc)
     vagas: dict[str, Vaga] = {}
     for termo in termos:
         resposta = obter_json(sessao, URL_BUSCA, params={"jobName": termo, "limit": limite_por_termo, "offset": 0})
         for item in resposta.get("data", []):
-            vaga = converter(item)
-            vagas.setdefault(vaga.id, vaga)
+            if inscricoes_abertas(item, agora):
+                vaga = converter(item)
+                vagas.setdefault(vaga.id, vaga)
     return list(vagas.values())
