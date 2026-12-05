@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       modo:
-        description: "normal: só vagas novas | demonstracao: reenvia as melhores sem gravar histórico"
+        description: "normal: só vagas novas | demonstracao: reenvia as melhores sem gravar histórico | simulacao: só mostra no log"
         type: choice
-        options: [normal, demonstracao]
+        options: [normal, demonstracao, simulacao]
         default: normal
 
 permissions:
@@ -38,10 +38,15 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python -m radar ${{ inputs.modo == 'demonstracao' && '--demo' || '' }}
+        run: |
+          case "${{ inputs.modo }}" in
+            demonstracao) python -m radar --demo ;;
+            simulacao)    python -m radar --dry-run ;;
+            *)            python -m radar ;;
+          esac
 
       - name: Gravar as vagas enviadas
-        if: success() && inputs.modo != 'demonstracao'
+        if: success() && inputs.modo != 'demonstracao' && inputs.modo != 'simulacao'
         run: |
           git config user.name "radar-vagas[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
